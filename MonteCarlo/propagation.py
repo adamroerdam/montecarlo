@@ -53,8 +53,6 @@ def propagate(
                 n_samples
             )
 
-        all_samples.append(samples)
-
 
         elif distribution[0] == "uniform":
             samples = rng.uniform(
