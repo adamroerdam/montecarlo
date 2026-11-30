@@ -57,4 +57,3 @@ def propagate(
 
     
     return f(*all_samples)
-
