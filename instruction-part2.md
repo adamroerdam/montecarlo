@@ -75,7 +75,10 @@ To accomodate scientific reproducibility, your function should take as an argume
 (see examples in Part 1)
 
 #### Managing Inputs
-Imagine again a function $f(x,y)$ where $x$ and $y$ are realizations of uncertain variables. Each variable needs a type indication (e.g. is it normal or poisson?) and the parameters needed to specify the distribution. Structure the inputs $f$ needs in a list or dictionary, for example:
+Imagine again a function $f(x,y)$ where $x$ and
+ $y$ are realizations of uncertain variables. Each variable needs a type indicati
+on (e.g. is it normal or poisson?) and the parameters needed to specify the distri
+bution. Structure the inputs $f$ needs in a list or dictionary, for example:
 ```python
 inputs = [
     ("normal", 0.0, 1.0), # X is Normal with mean 0 and sigma 1
