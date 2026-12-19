@@ -1,7 +1,8 @@
 import numpy as np
+from .kinds import RandomInput
 
 
-class Normal:
+class Normal(RandomInput):
     def __init__(self, mean: float, std: float) -> None:
         # store mean and std as attributes
         self.mean = mean 
@@ -12,7 +13,7 @@ class Normal:
         return rng.normal(self.mean, self.std)
 
 
-class Uniform:
+class Uniform(RandomInput):
     def __init__(self, low: float, high: float) -> None:
         # store min and max as attributes
         self.low = low
@@ -23,7 +24,7 @@ class Uniform:
         return rng.uniform(self.low, self.high)
 
 
-class Poisson:
+class Poisson(RandomInput):
     def __init__(self, lam: float) -> None:
         # store mean and std as attributes
         self.lam = lam
