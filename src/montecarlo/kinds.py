@@ -9,28 +9,44 @@ class RandomInput:
 
 
 class Constant(RandomInput):
+    """
+    Represents a list of a constant value
+    """
 
     def __init__(self, constant: float) -> None:
         self.constant = constant
 
     def sample(self, rng: np.random.Generator) -> float:
+        """
+        Samples a list of the given value.
+        """
         return self.constant
 
 class Empirical(RandomInput):
+    """
+    Represents an empirical distribution.
+    """
 
     def __init__(self, values: list[float]) -> None:
         self.values = values
 
     def sample(self, rng: np.random.Generator) -> float:
+        """
+        Takes a random sample from the empirical distribution.
+        """
         return rng.choice(self.values)
 
 
 
-class Model(RandomInput): # By putting `RandomInput` in () we indicate to python that `Model` must follow its blueprint
-                          # This is called "inheritance"; `Model` is now a daugther class of `RandomInput`
-                          #   and we can use `RandomInput` when we type hint it. 
+class Model(RandomInput): 
+    """
+    Represents a model where you can define your own function within its bounds.
+    """
     def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
         self.model = model # store the function as an attribute
 
     def sample(self, rng: np.random.Generator) -> Any:
-        return self.model(rng) # when asking for a random number, return call the provided model function
+        """
+        Generate a value by estimating the given model.
+        """
+        return self.model(rng) #
