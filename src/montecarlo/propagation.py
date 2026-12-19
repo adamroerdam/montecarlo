@@ -1,6 +1,7 @@
 
 import numpy as np
 from collections.abc import Callable
+from .kinds import RandomInput
 
 
 
@@ -12,54 +13,18 @@ def propagate(
         n_samples: int
         ) -> np.ndarray:
     """
-    Propagation using the Monte Carlo method
-
-    Parameters:
-        rng: random number generator
-        inputs: lists of data in distributions with respective parameters
-        f: function
-        n_samples: number of samples
-    Returns:
-        result of f evaluated by samples
 
     """
-    all_samples = []
-    for distribution in inputs:
-        if distribution[0] == "normal":
-            samples = rng.normal(
-                distribution[1], 
-                distribution[2], 
-                n_samples
-            )
-
-
-        elif distribution[0] == "poisson":
-            samples = rng.poisson(
-                distribution[1],  
-                n_samples
-            )
-
+    results = []
+    for i in range(n_samples):
+        samples = []
+        for distribution in inputs:
+            
+            sample = distribution.sample(rng)
         
-        elif distribution[0] == "constant":
-            samples = np.full(
-                n_samples,
-                distribution[1], 
-            )
+            samples.append(sample)
+        result = f(*all_samples)
+        results.append(result)
+    return np.array(results)
 
 
-        elif distribution[0] == "empirical":
-            samples = rng.choice(
-                distribution[1], 
-                n_samples
-            )
-
-
-        elif distribution[0] == "uniform":
-            samples = rng.uniform(
-                distribution[1], distribution[2],
-                n_samples
-            )
-
-        all_samples.append(samples)
-    
-    return f(*all_samples)
