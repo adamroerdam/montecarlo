@@ -1,8 +1,11 @@
-# Header
+# Monte carlo uncertainty propagation
 
 ## Why this exists
 This package propagate uncertainties through a function using Monte Carlo sampling.
-It allows you to use a desired distribution with your function. A few distributions are already defined (normal, constant, poisson, uniform, empirical) aswell as defining your own.
+It allows users to define input variables with different probability
+distributions. Several input types are already implemented
+(Normal, Constant, Poisson, Uniform and Empirical).
+Users can also define their own distributions using the Model class.
 
 
 ## Installation
@@ -10,15 +13,20 @@ It allows you to use a desired distribution with your function. A few distributi
 Clone the GitHub repository:
 
 ```bash
-git clone <https://github.com/adamroerdam/montecarlo.git> 
+git clone https://github.com/adamroerdam/montecarlo.git
 ```
 
 Go to the folder:
 
 ```bash
-cd MandatoryProject
+cd montecarlo
 ```
 
+Activate your environment:
+
+```bash
+conda activate <environment>
+```
 
 Install the package:
 
@@ -38,6 +46,15 @@ individual values.
 
 You can provide any random distribution, either defining your own or taking one given in this package and input it into the function. 
 
+### Available input types
+
+- `Normal(mean, std)`: Normal distribution.
+- `Uniform(low, high)`: Uniform distribution.
+- `Poisson(lam)`: Poisson distribution.
+- `Constant(constant)`: Constant value
+- `Empirical(values)`: Randomly samples from given values.
+- `Model(model)`: Samples using a user-defined function.
+
 The main function of the package is:
 
 ```python
@@ -45,7 +62,7 @@ propagate(rng, inputs, f, n_samples)
 ```
 
 The function samples one value from each input distribution
-and evaluates the provided function for each simulation.
+and evaluates the provided function for each simulation. It returns a numpy array containing the result of the montecarlo simulation.
 
 
 ## Minimal Example
