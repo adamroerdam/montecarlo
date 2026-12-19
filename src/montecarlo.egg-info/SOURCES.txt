@@ -1,6 +1,9 @@
+README.md
 pyproject.toml
 src/montecarlo/_init_.py
+src/montecarlo/kinds.py
 src/montecarlo/propagation.py
+src/montecarlo/standards.py
 src/montecarlo.egg-info/PKG-INFO
 src/montecarlo.egg-info/SOURCES.txt
 src/montecarlo.egg-info/dependency_links.txt

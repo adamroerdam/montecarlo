@@ -23,7 +23,7 @@ def propagate(
             sample = distribution.sample(rng)
         
             samples.append(sample)
-        result = f(*all_samples)
+        result = f(*samples)
         results.append(result)
     return np.array(results)
 
