@@ -36,7 +36,7 @@ pip install -e .
 
 
 ## Main API
-write a little overview of the main things the user would interact with from your package:
+
 
 
 
